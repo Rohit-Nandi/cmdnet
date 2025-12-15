@@ -1,0 +1,25 @@
+ACCESS CONTROL LISTS (ACL)
+
+STANDARD ACL
+
+1. Create standard ACL
+access-list 10 permit 192.168.1.0 0.0.0.255
+
+2. Apply ACL
+interface g0/0
+ ip access-group 10 in
+
+EXTENDED ACL
+
+3. Create extended ACL
+access-list 101 permit tcp 192.168.1.0 0.0.0.255 any eq 80
+access-list 101 permit icmp any any
+access-list 101 deny ip any any
+
+4. Apply extended ACL
+interface g0/1
+ ip access-group 101 out
+
+Verification:
+show access-lists
+show ip interface

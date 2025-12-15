@@ -1,0 +1,29 @@
+TELNET AND SSH CONFIGURATION
+
+1. Set hostname
+hostname Router1
+
+2. Set domain name
+ip domain-name example.com
+
+3. Generate RSA keys
+crypto key generate rsa modulus 2048
+
+4. Enable SSH v2
+ip ssh version 2
+
+5. Create local user
+username admin privilege 15 secret <PASSWORD>
+
+6. Configure VTY lines (SSH only)
+line vty 0 4
+ login local
+ transport input ssh
+
+7. Enable Telnet (NOT recommended)
+line vty 0 4
+ transport input telnet ssh
+
+Verification:
+show ip ssh
+show run | section line vty

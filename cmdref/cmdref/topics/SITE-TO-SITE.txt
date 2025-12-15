@@ -1,0 +1,32 @@
+SITE-TO-SITE IPSEC VPN (CISCO IOS)
+
+1. ISAKMP Phase 1 Policy
+crypto isakmp policy 10
+ encryption aes
+ hash sha
+ authentication pre-share
+ group 5
+ lifetime 86400
+
+2. Configure Pre-shared Key
+crypto isakmp key VPNKEY address <PEER_PUBLIC_IP>
+
+3. Define interesting traffic
+access-list 110 permit ip 192.168.1.0 0.0.0.255 192.168.2.0 0.0.0.255
+
+4. IPsec Transform Set
+crypto ipsec transform-set TS esp-aes esp-sha-hmac
+
+5. Create Crypto Map
+crypto map VPNMAP 10 ipsec-isakmp
+ set peer <PEER_PUBLIC_IP>
+ set transform-set TS
+ match address 110
+
+6. Apply Crypto Map to interface
+interface g0/1
+ crypto map VPNMAP
+
+Verification:
+show crypto isakmp sa
+show crypto ipsec sa

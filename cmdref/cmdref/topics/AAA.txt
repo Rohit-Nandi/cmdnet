@@ -1,0 +1,25 @@
+AAA CONFIGURATION (CISCO IOS)
+
+1. Enable AAA
+aaa new-model
+
+2. Local authentication
+aaa authentication login default local
+
+3. Authorization
+aaa authorization exec default local
+
+4. Accounting
+aaa accounting exec default start-stop local
+
+5. Apply AAA to VTY
+line vty 0 4
+ login authentication default
+
+6. Create local user
+username admin privilege 15 secret <PASSWORD>
+
+Verification:
+show aaa servers
+show run | section aaa
+

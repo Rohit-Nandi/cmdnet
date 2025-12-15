@@ -1,0 +1,27 @@
+NAT CONFIGURATION (CISCO IOS)
+
+1. Define inside interface
+interface g0/0
+ ip address 192.168.1.1 255.255.255.0
+ ip nat inside
+
+2. Define outside interface
+interface g0/1
+ ip address 203.0.113.1 255.255.255.0
+ ip nat outside
+
+3. Create ACL for inside network
+access-list 1 permit 192.168.1.0 0.0.0.255
+
+4. Configure PAT (Overload)
+ip nat inside source list 1 interface g0/1 overload
+
+5. Static NAT
+ip nat inside source static 192.168.1.10 203.0.113.10
+
+6. Clear NAT translations
+clear ip nat translation *
+
+Verification:
+show ip nat translations
+show ip nat statistics

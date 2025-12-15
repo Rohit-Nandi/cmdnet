@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+cmdref/__init__.py
+cmdref/cli.py
+cmdref.egg-info/PKG-INFO
+cmdref.egg-info/SOURCES.txt
+cmdref.egg-info/dependency_links.txt
+cmdref.egg-info/entry_points.txt
+cmdref.egg-info/top_level.txt

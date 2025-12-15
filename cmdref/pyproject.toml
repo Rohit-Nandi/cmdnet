@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cmdref"
+version = "1.0.0"
+description = "Topic-based router command reference tool"
+readme = "README.md"
+requires-python = ">=3.8"
+
+[project.scripts]
+cmdref = "cmdref.cli:main"
